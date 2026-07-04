@@ -1,0 +1,16 @@
+{{define "content"}}
+<div class="card">
+  <h1>Create account</h1>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <form method="post" action="/register">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" value="{{.Email}}" required autofocus>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" minlength="8" required>
+
+    <button type="submit" class="primary">Sign up</button>
+  </form>
+  <p class="muted">Already have an account? <a href="/login">Log in</a></p>
+</div>
+{{end}}

@@ -1,0 +1,17 @@
+{{define "content"}}
+<h1>Follow-ups</h1>
+{{if not .Items}}
+  <p class="empty-state">No open items yet. <a href="/items/new">Create your first follow-up</a>.</p>
+{{else}}
+  <ul class="item-list">
+    {{range .Items}}
+      <li class="item-row">
+        <a href="/items/{{.ID}}">
+          <span class="item-title">{{.Title}}</span>
+          <span class="item-date {{if .IsOverdue}}overdue{{end}}">{{formatDate .NextFollowUpDate}}</span>
+        </a>
+      </li>
+    {{end}}
+  </ul>
+{{end}}
+{{end}}

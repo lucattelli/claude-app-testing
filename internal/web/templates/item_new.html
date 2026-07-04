@@ -1,0 +1,21 @@
+{{define "content"}}
+<div class="card">
+  <h1>New follow-up</h1>
+  {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+  <form method="post" action="/items">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{.Title}}" required autofocus>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" rows="3">{{.Description}}</textarea>
+
+    <label for="body">Note</label>
+    <textarea id="body" name="body" rows="3" placeholder="What's the current status?">{{.Body}}</textarea>
+
+    <label for="follow_up_date">Follow up on</label>
+    <input type="date" id="follow_up_date" name="follow_up_date" value="{{if .FollowUpDate}}{{.FollowUpDate}}{{else}}{{today}}{{end}}" required>
+
+    <button type="submit" class="primary">Create item</button>
+  </form>
+</div>
+{{end}}

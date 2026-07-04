@@ -1,0 +1,47 @@
+{{define "content"}}
+<div class="item-header">
+  <h1>{{.Item.Title}}</h1>
+  <span class="badge badge-{{.Item.Status}}">{{.Item.Status}}</span>
+</div>
+{{if .Item.Description}}<p class="item-description">{{.Item.Description}}</p>{{end}}
+
+<p class="item-meta">
+  Next follow-up: <strong class="{{if .Item.IsOverdue}}overdue{{end}}">{{formatDate .Item.NextFollowUpDate}}</strong>
+</p>
+
+{{if eq .Item.Status "open"}}
+  <form method="post" action="/items/{{.Item.ID}}/close" class="inline-form" data-confirm="Close this item?">
+    <button type="submit" class="secondary">Close item</button>
+  </form>
+{{else}}
+  <form method="post" action="/items/{{.Item.ID}}/reopen" class="inline-form">
+    <button type="submit" class="secondary">Reopen item</button>
+  </form>
+{{end}}
+
+<h2>Updates</h2>
+<ul class="timeline">
+  {{range .Updates}}
+    <li class="timeline-entry">
+      <div class="timeline-date">{{formatDate .FollowUpDate}}</div>
+      <div class="timeline-body">{{.Body}}</div>
+    </li>
+  {{end}}
+</ul>
+
+{{if eq .Item.Status "open"}}
+  <div class="card">
+    <h2>Add update</h2>
+    {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+    <form method="post" action="/items/{{.Item.ID}}/updates">
+      <label for="body">What's new?</label>
+      <textarea id="body" name="body" rows="3" required autofocus>{{.Body}}</textarea>
+
+      <label for="follow_up_date">Next follow up on</label>
+      <input type="date" id="follow_up_date" name="follow_up_date" value="{{if .FollowUpDate}}{{.FollowUpDate}}{{else}}{{today}}{{end}}" required>
+
+      <button type="submit" class="primary">Add update</button>
+    </form>
+  </div>
+{{end}}
+{{end}}

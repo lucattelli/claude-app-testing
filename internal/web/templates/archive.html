@@ -1,0 +1,17 @@
+{{define "content"}}
+<h1>Archive</h1>
+{{if not .Items}}
+  <p class="empty-state">No closed items yet.</p>
+{{else}}
+  <ul class="item-list">
+    {{range .Items}}
+      <li class="item-row">
+        <a href="/items/{{.ID}}">
+          <span class="item-title">{{.Title}}</span>
+          <span class="item-date">closed {{formatDate .ClosedAt.String}}</span>
+        </a>
+      </li>
+    {{end}}
+  </ul>
+{{end}}
+{{end}}
